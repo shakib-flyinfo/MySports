@@ -1,0 +1,832 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* ========== LIGHT MODE (WHITE BROADCAST EDITION) ========== */
+        --bg-light: #ffffff;
+        --bg-light-subtle: #f8fafc;
+        --bg-dark: #0a0a0a;
+        --bg-dark-elevated: #141414;
+        --border-light: #e2e8f0;
+        --border-dark: #262626;
+        --text-light-primary: #0f172a;
+        --text-light-muted: #64748b;
+        --text-dark-primary: #ffffff;
+        --text-dark-muted: #a3a3a3;
+        --accent: #e11d2e;
+        --accent-hover: #c41423;
+        --accent-bg: rgba(225, 29, 46, 0.08);
+        --accent-border: rgba(225, 29, 46, 0.35);
+        --btn-white-bg: #ffffff;
+        --btn-white-text: #0a0a0a;
+        --btn-white-hover: #f1f5f9;
+        --social-bg: #141414;
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+        --bg-primary: #f8fafc;
+        --bg-surface: #ffffff;
+        --bg-elevated: #f1f5f9;
+        --bg-muted: #e2e8f0;
+        --bg-stage: #0a0a0a;
+        --bg-stage-elevated: #141414;
+
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --text-on-dark: #ffffff;
+        --text-on-dark-muted: #a3a3a3;
+
+        --border-subtle: #e2e8f0;
+        --border-strong: #cbd5e1;
+
+        --accent-live: #e11d2e;
+        --accent-live-hover: #c41423;
+        --accent-soft: #fef2f2;
+        --accent-ring: rgba(225, 29, 46, 0.25);
+
+        --success: #10b981;
+        --success-soft: #ecfdf5;
+        --warning: #eab308;
+        --warning-soft: #fef9c3;
+        --info: #2563eb;
+        --info-soft: #eff6ff;
+
+        --btn-secondary-bg: #ffffff;
+        --btn-secondary-text: #0f172a;
+        --btn-secondary-hover: #f1f5f9;
+        --btn-secondary-border: #e2e8f0;
+
+        --font-display: "Oswald", "Arial Narrow", "Impact", sans-serif;
+        --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .dark,
+    .dark-mode,
+    html.dark,
+    html.dark-mode {
+        color-scheme: dark;
+
+        /* ========== DARK MODE (MIDNIGHT NAVY BROADCAST EDITION) ========== */
+        --bg-light: #0f1a2e;
+        --bg-light-subtle: #16243e;
+        --border-light: #233554;
+        --text-light-primary: #f8fafc;
+        --text-light-muted: #94a3b8;
+
+        --bg-primary: #070d19;
+        --bg-surface: #0f1a2e;
+        --bg-elevated: #16243e;
+        --bg-muted: #1e3152;
+        --bg-stage: #060b14;
+        --bg-stage-elevated: #0f1a2e;
+
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --text-on-dark: #f8fafc;
+        --text-on-dark-muted: #94a3b8;
+
+        --border-subtle: #233554;
+        --border-strong: #334c78;
+        --border-dark: #233554;
+
+        --accent-live: #ef4444;
+        --accent-live-hover: #f87171;
+        --accent-soft: rgba(239, 68, 68, 0.16);
+        --accent-ring: rgba(239, 68, 68, 0.35);
+
+        --success: #34d399;
+        --success-soft: rgba(16, 185, 129, 0.16);
+        --warning: #fbbf24;
+        --warning-soft: rgba(234, 179, 8, 0.16);
+        --info: #38bdf8;
+        --info-soft: rgba(56, 189, 248, 0.16);
+
+        --btn-secondary-bg: #16243e;
+        --btn-secondary-text: #f8fafc;
+        --btn-secondary-hover: #1e3152;
+        --btn-secondary-border: #233554;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        transition: background-color 0.2s ease, color 0.2s ease;
+        -webkit-font-smoothing: antialiased;
+        overscroll-behavior-y: contain;
+    }
+}
+
+/* Broadcast Typography & Tabular Numbers */
+.font-broadcast {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+}
+
+.tabular-score {
+    font-variant-numeric: tabular-nums;
+}
+
+/* 1. Top Navigation Bar */
+.site-header {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    height: 60px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand-logo {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent-live);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 6px;
+    cursor: pointer;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-btn:hover {
+    color: var(--accent-live);
+    background-color: var(--bg-elevated);
+    border-color: var(--border-subtle);
+}
+
+/* 2. Game Center Date Switcher Bar */
+.game-center-bar {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.game-center-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.game-center-label {
+    color: var(--text-muted);
+    margin-right: 10px;
+}
+
+.date-tabs {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.date-tab {
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.date-tab.active,
+.date-tab:hover {
+    color: var(--accent-live);
+}
+
+/* 3. Horizontal Live Score Strip */
+.live-score-strip {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    overflow-x: auto;
+}
+
+.live-score-grid {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(260px, 1fr));
+}
+
+.match-card {
+    padding: 12px 18px;
+    border-right: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: background-color 0.2s ease;
+}
+
+.match-card:last-child {
+    border-right: none;
+}
+
+.match-card:hover {
+    background-color: var(--bg-elevated);
+}
+
+.match-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.live-status {
+    color: var(--accent-live);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent-live);
+    display: inline-block;
+}
+
+.match-stage {
+    color: var(--text-muted);
+}
+
+.team-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+.team-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.team-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.team-score {
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.match-card-footer {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-live);
+}
+
+/* 4. Hero Spotlight Section (Dark Navy Broadcast Stage) */
+.hero {
+    position: relative;
+    width: 100%;
+    background-color: var(--bg-stage);
+    color: var(--text-on-dark);
+    border-top: 1px solid var(--border-dark);
+}
+
+.hero-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+    min-height: 540px;
+}
+
+.hero-media {
+    position: relative;
+    background-color: var(--bg-stage-elevated);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hero-media img,
+.hero-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.25) brightness(0.72);
+    z-index: 0;
+}
+
+.hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            rgba(7, 13, 25, 0.25) 0%,
+            rgba(7, 13, 25, 0.15) 55%,
+            rgba(7, 13, 25, 0.92) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.live-feed-badge {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    margin: 20px;
+    padding: 5px 10px;
+    background-color: var(--accent-live);
+    color: var(--text-on-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+}
+
+.telemetry-bar {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 20px 24px;
+    background: linear-gradient(180deg, transparent 0%, rgba(7, 13, 25, 0.92) 45%);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.telemetry-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.telemetry-value {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-on-dark);
+}
+
+.telemetry-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-on-dark-muted);
+}
+
+.hero-panel {
+    position: relative;
+    z-index: 2;
+    padding: 36px 32px;
+    background-color: var(--bg-stage);
+    border-left: 1px solid var(--border-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.hero-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-live);
+    margin: 0 0 10px;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4.4vw, 58px);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--text-on-dark);
+    margin: 0 0 14px;
+}
+
+.hero-summary {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.hero-scores {
+    margin-top: 22px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border-dark);
+    border-bottom: 1px solid var(--border-dark);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hero-score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+.score-hatch {
+    flex: 1;
+    height: 10px;
+    background-image: repeating-linear-gradient(90deg,
+            #334c78 0px,
+            #334c78 2px,
+            transparent 2px,
+            transparent 5px);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Primary & Secondary Broadcast Buttons */
+.btn-broadcast-primary,
+.btn-primary,
+.btn-red {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: var(--accent-live);
+    color: #ffffff;
+    border: 1px solid var(--accent-live);
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-broadcast-primary:hover,
+.btn-primary:hover,
+.btn-red:hover {
+    background-color: var(--accent-live-hover);
+    border-color: var(--accent-live-hover);
+}
+
+.btn-broadcast-secondary,
+.btn-secondary,
+.btn-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border: 1px solid var(--btn-secondary-border);
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-broadcast-secondary:hover,
+.btn-secondary:hover,
+.btn-white:hover {
+    background-color: var(--btn-secondary-hover);
+}
+
+.counter {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 2px;
+    color: var(--accent-live);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-ring);
+    cursor: pointer;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.counter:hover {
+    border-color: var(--accent-live);
+}
+
+.counter:focus-visible,
+.btn-broadcast-primary:focus-visible,
+.btn-broadcast-secondary:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.icon-btn:focus-visible {
+    outline: 2px solid var(--accent-live);
+    outline-offset: 2px;
+}
+
+/* Striped Score Divider */
+.score-stripe-divider {
+    height: 10px;
+    flex: 1;
+    background-image: repeating-linear-gradient(90deg,
+            rgba(255, 255, 255, 0.28) 0px,
+            rgba(255, 255, 255, 0.28) 2px,
+            transparent 2px,
+            transparent 5px);
+}
+
+/* Status Badges */
+.badge-live {
+    background-color: var(--accent-soft);
+    color: var(--accent-live);
+    border: 1px solid var(--accent-ring);
+}
+
+.badge-upcoming {
+    background-color: var(--info-soft);
+    color: var(--info);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.badge-finished {
+    background-color: var(--success-soft);
+    color: var(--success);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+/* 5. Content Sections, Dividers & Footer */
+#center {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 36px 24px;
+}
+
+#next-steps {
+    display: flex;
+    border-top: 1px solid var(--border-dark);
+    background-color: var(--bg-stage);
+    color: var(--text-on-dark);
+    text-align: left;
+}
+
+#next-steps>div {
+    flex: 1 1 0;
+    padding: 32px 24px;
+}
+
+#docs {
+    border-right: 1px solid var(--border-dark);
+}
+
+#next-steps ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 0;
+}
+
+#next-steps ul a {
+    color: var(--text-on-dark);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 2px;
+    background-color: var(--bg-stage-elevated);
+    border: 1px solid var(--border-dark);
+    display: inline-flex;
+    padding: 8px 14px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#next-steps ul a:hover {
+    border-color: var(--accent-live);
+    box-shadow: var(--shadow);
+}
+
+#spacer {
+    height: 64px;
+    background-color: var(--bg-stage);
+    border-top: 1px solid var(--border-dark);
+}
+
+.ticks {
+    position: relative;
+    width: 100%;
+}
+
+.ticks::before,
+.ticks::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    border: 5px solid transparent;
+}
+
+.ticks::before {
+    left: 0;
+    border-left-color: var(--accent-live);
+}
+
+.ticks::after {
+    right: 0;
+    border-right-color: var(--accent-live);
+}
+
+/* Hide scrollbars on horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Mobile safe area */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .mobile-bottom-safe {
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+
+    .header-inner,
+    .game-center-inner,
+    #center {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .live-score-grid {
+        grid-template-columns: repeat(2, minmax(240px, 1fr));
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-media {
+        min-height: 360px;
+    }
+
+    .hero-panel {
+        border-left: none;
+        border-top: 1px solid var(--border-dark);
+        padding: 24px 16px;
+    }
+
+    .telemetry-bar {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 16px;
+    }
+
+    #next-steps {
+        flex-direction: column;
+    }
+
+    #docs {
+        border-right: none;
+        border-bottom: 1px solid var(--border-dark);
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-links {
+        display: none;
+    }
+
+    .live-score-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions a,
+    .hero-actions button {
+        width: 100%;
+    }
+}

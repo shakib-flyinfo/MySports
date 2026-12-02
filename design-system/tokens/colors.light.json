@@ -1,0 +1,14 @@
+{
+    "background": "#F8FAFC",
+    "backgroundSecondary": "#FFFFFF",
+    "card": "#FFFFFF",
+    "cardHover": "#F1F5F9",
+    "primary": "#2563EB",
+    "primaryHover": "#1D4ED8",
+    "live": "#DC2626",
+    "success": "#16A34A",
+    "warning": "#D97706",
+    "textMain": "#0F172A",
+    "textMuted": "#64748B",
+    "border": "#E2E8F0"
+}
